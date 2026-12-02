@@ -50,7 +50,7 @@ if (appParts.length) {
 }
 
 // Assets statiques
-for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'README.md', 'LICENSE']) {
+for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'README.md', 'LICENSE']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 }
 
@@ -63,7 +63,7 @@ if (cssParts.length) extra.push('styles.css');
 if (appParts.length) extra.push('app.js');
 for (const rel of Object.keys(vendorFiles)) extra.push(rel);
 if (extra.length) {
-  sw = sw.replace(/'icon-512\.png'\];/, "'icon-512.png'," + extra.map(x => "'" + x + "'").join(',') + '];');
+  sw = sw.replace(/'icon-maskable-512\.png'\];/, "'icon-maskable-512.png'," + extra.map(x => "'" + x + "'").join(',') + '];');
 }
 fs.writeFileSync(path.join(DIST, 'sw.js'), sw);
 
