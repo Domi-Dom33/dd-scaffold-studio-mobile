@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validation du dépôt
+        run: node scripts/validate.js
+      - name: Build (découpe de index.html dans dist/)
+        run: npm run build
+      - name: Validation du build
+        run: node scripts/validate.js --dist
